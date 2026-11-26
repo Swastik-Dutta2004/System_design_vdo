@@ -1,0 +1,213 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+    }
+
+    .sanctum-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 35% 48%, rgba(245, 158, 11, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 70% 68%, rgba(16, 185, 129, 0.15) 0%, transparent 55%),
+        #0e1525;
+      box-shadow: inset 0 0 180px rgba(9, 13, 22, 0.72);
+    }
+
+    #s4-stage {
+      position: absolute;
+      inset: 0;
+    }
+
+    .s4-title-clip {
+      position: absolute;
+      left: 120px;
+      top: 294px;
+      width: 760px;
+      z-index: 20;
+    }
+
+    .s4-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .s4-title .gold {
+      color: #f59e0b;
+    }
+
+    .s4-title .green {
+      color: #10b981;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920">
+    <div class="sanctum-bg" data-layout-ignore></div>
+
+    <div id="s4-stage">
+      <svg style="position:absolute;inset:0;width:1080px;height:1920px;" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="s4-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.55" />
+          </filter>
+          <filter id="s4-glow-gold" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="s4-glow-green" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Isometric Floor Grid -->
+        <g opacity="0.2" stroke="#334155" stroke-width="2">
+          <line x1="120" y1="1180" x2="960" y2="1180" />
+          <line x1="180" y1="980" x2="900" y2="980" />
+          <line x1="250" y1="780" x2="830" y2="780" />
+          <line x1="540" y1="450" x2="540" y2="1280" />
+          <line x1="540" y1="450" x2="180" y2="1280" />
+          <line x1="540" y1="450" x2="900" y2="1280" />
+        </g>
+
+        <!-- Conduits -->
+        <line x1="295" y1="440" x2="295" y2="575" stroke="#F59E0B" stroke-width="8" stroke-opacity="0.3" />
+        <line x1="450" y1="670" x2="500" y2="670" stroke="#F59E0B" stroke-width="8" stroke-opacity="0.35" />
+        <line id="s4-ledger-beam" x1="450" y1="670" x2="500" y2="670" stroke="#F59E0B" stroke-width="8" stroke-dasharray="30 40" opacity="0" />
+        <line x1="295" y1="780" x2="295" y2="905" stroke="#10B981" stroke-width="8" stroke-opacity="0.25" />
+        <path id="s4-return-path" d="M350 575 L350 445" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="140 160" opacity="0" filter="url(#s4-glow-green)" />
+
+        <!-- Payment Server Monolith ("Gateway Sentinel") -->
+        <g id="s4-server" filter="url(#s4-shadow)">
+          <rect x="125" y="575" width="335" height="205" rx="22" fill="#162033" stroke="#090D16" stroke-width="5" />
+          <rect x="131" y="581" width="323" height="193" rx="18" stroke="#334155" stroke-width="2" />
+          <text x="152" y="618" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" data-layout-ignore>PAYMENT SERVER</text>
+          <rect id="s4-visor-bg" x="152" y="636" width="280" height="66" rx="12" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5" />
+          <text id="s4-visor-txt1" x="292" y="676" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" data-layout-ignore>KEY NEW: PROCESS</text>
+          <text id="s4-visor-txt2" x="292" y="676" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" opacity="0" data-layout-ignore>KEY FOUND: CACHED!</text>
+          <text x="152" y="746" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="20" font-weight="700" data-layout-ignore>Checks Idempotency Record</text>
+        </g>
+
+        <!-- Idempotency Ledger Vault Slab (Right, safely inside x<=860 above y=840) -->
+        <g id="s4-ledger" filter="url(#s4-shadow)">
+          <rect x="495" y="555" width="355" height="240" rx="22" fill="#182238" stroke="#F59E0B" stroke-width="4" />
+          <rect x="495" y="555" width="355" height="52" rx="22" fill="#291D0B" />
+          <rect x="495" y="585" width="355" height="22" fill="#291D0B" />
+          <text x="520" y="590" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" data-layout-ignore>IDEMPOTENCY LEDGER</text>
+
+          <text id="s4-ledger-empty" x="672" y="685" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" data-layout-ignore>(no record yet)</text>
+
+          <g id="s4-ledger-row" opacity="0">
+            <rect x="515" y="628" width="315" height="140" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="2.5" />
+            <text x="535" y="662" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" data-layout-ignore>key: txn_abc123</text>
+            <text x="535" y="698" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="21" font-weight="700" data-layout-ignore>amount: ₹500</text>
+            <rect x="533" y="714" width="230" height="36" rx="8" fill="#064E3B" stroke="#10B981" stroke-width="2" />
+            <text x="648" y="738" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" data-layout-ignore>RESULT: 200 OK</text>
+          </g>
+        </g>
+
+        <!-- Energy Shield Gate protecting Bank Core -->
+        <g id="s4-shield" opacity="0" filter="url(#s4-glow-green)">
+          <rect x="155" y="818" width="280" height="44" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="3" />
+          <text x="295" y="847" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="20" font-weight="900" data-layout-ignore>BLOCKED: NO RE-CHARGE</text>
+        </g>
+
+        <!-- Bank Settlement Core (Bottom: x=125..645, safely < 780) -->
+        <g id="s4-bank" filter="url(#s4-shadow)">
+          <rect x="125" y="905" width="535" height="145" rx="22" fill="#121D2E" stroke="#10B981" stroke-width="4" />
+          <text x="155" y="948" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="19" font-weight="700" data-layout-ignore>BANK SETTLEMENT CORE</text>
+          <text id="s4-bank-val" x="155" y="1014" fill="#10B981" font-family="Archivo Black, sans-serif" font-size="36" opacity="0">₹500 CHARGED</text>
+          <g id="s4-bank-count" opacity="0">
+            <rect x="505" y="968" width="128" height="48" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="2" />
+            <text x="569" y="999" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" data-layout-ignore>1x ONLY</text>
+          </g>
+        </g>
+
+        <!-- Request #1 Capsule -->
+        <g id="s4-req1" filter="url(#s4-glow-gold)">
+          <rect x="180" y="425" width="230" height="58" rx="16" fill="#1E293B" stroke="#F59E0B" stroke-width="3.5" />
+          <text x="295" y="461" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="21" font-weight="800" data-layout-ignore>REQ #1 · txn_abc123</text>
+        </g>
+
+        <!-- Request #2 Retry Capsule -->
+        <g id="s4-req2" opacity="0" filter="url(#s4-glow-gold)">
+          <rect x="180" y="425" width="230" height="58" rx="16" fill="#1E293B" stroke="#F59E0B" stroke-width="3.5" />
+          <text x="295" y="461" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="21" font-weight="800" data-layout-ignore>REQ #2 · txn_abc123</text>
+        </g>
+
+        <!-- Cached Response Capsule returning from Ledger -->
+        <g id="s4-resp" opacity="0" filter="url(#s4-glow-green)">
+          <rect x="435" y="635" width="236" height="58" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="3.5" />
+          <text x="553" y="671" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" data-layout-ignore>CACHED: 200 OK</text>
+        </g>
+      </svg>
+
+      <!-- Phase 1 Title (0 - 2.9s) -->
+      <div id="s4-t1-clip" class="clip s4-title-clip" data-start="0.05" data-duration="2.9" data-track-index="1">
+        <div id="s4-t1-inner" class="s4-title">
+          Request #1: <span class="gold">Store Key &amp; Result</span>
+        </div>
+      </div>
+
+      <!-- Phase 2 Title (3.0 - 10.2s) -->
+      <div id="s4-t2-clip" class="clip s4-title-clip" data-start="3.0" data-duration="7.2" data-track-index="1">
+        <div id="s4-t2-inner" class="s4-title">
+          Retry Arrives: <span class="green">Return Stored Result</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-stage", { y: 90, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.35, ease: "power4.out" }, 0);
+    tl.fromTo("#s4-t1-inner", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.1);
+
+    tl.fromTo("#s4-req1", { y: -35, opacity: 0.4 }, { y: 120, opacity: 1, duration: 0.55, ease: "power2.inOut" }, 0.05);
+    tl.to("#s4-req1", { y: 420, opacity: 0, duration: 0.55, ease: "power2.in" }, 0.7);
+
+    tl.fromTo("#s4-bank-val", { opacity: 0, scale: 0.85, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, 1.15);
+    tl.fromTo("#s4-bank-count", { opacity: 0, scale: 0.8, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 1.25);
+
+    tl.to("#s4-ledger-empty", { opacity: 0, duration: 0.15 }, 1.25);
+    tl.fromTo("#s4-ledger-beam", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.2);
+    tl.fromTo("#s4-ledger-row", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 1.35);
+    tl.to("#s4-ledger-beam", { opacity: 0, duration: 0.2 }, 2.1);
+
+    tl.to("#s4-t1-inner", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 2.75);
+    tl.fromTo("#s4-t2-inner", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 3.05);
+
+    tl.fromTo("#s4-req2", { y: -35, opacity: 0 }, { y: 120, opacity: 1, duration: 0.85, ease: "power2.inOut" }, 3.0);
+
+    tl.to("#s4-visor-txt1", { opacity: 0, duration: 0.12 }, 4.2);
+    tl.to("#s4-visor-bg", { stroke: "#10B981", fill: "#06281E", duration: 0.25 }, 4.25);
+    tl.to("#s4-visor-txt2", { opacity: 1, duration: 0.2 }, 4.3);
+
+    tl.fromTo("#s4-shield", { opacity: 0, scaleX: 0.2, transformOrigin: "center" }, { opacity: 1, scaleX: 1, duration: 0.35, ease: "back.out(1.6)" }, 4.55);
+    tl.to("#s4-req2", { opacity: 0, scale: 0.8, duration: 0.25 }, 4.95);
+
+    tl.fromTo("#s4-ledger-beam", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 5.6);
+    tl.fromTo("#s4-resp", { opacity: 0, x: 30, y: 0 }, { opacity: 1, x: -245, y: -40, duration: 0.85, ease: "power3.out" }, 5.85);
+    tl.fromTo("#s4-return-path", { opacity: 0, strokeDashoffset: 120 }, { opacity: 1, strokeDashoffset: -120, duration: 1.4, ease: "power2.inOut" }, 6.75);
+    tl.to("#s4-resp", { y: -215, duration: 1.35, ease: "power2.inOut" }, 6.85);
+
+    tl.to("#s4-stage", { scale: 0.92, opacity: 0.4, duration: 0.35, ease: "power2.in" }, 10.0);
+
+    window.__timelines["scene-04"] = tl;
+  </script>
+</template>

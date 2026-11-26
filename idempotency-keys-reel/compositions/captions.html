@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "Inter", sans-serif;
+    }
+    #cap-band {
+      position: absolute;
+      left: 120px;
+      top: 1110px;
+      width: 650px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 650px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 2px solid rgba(51, 65, 85, 0.7);
+      font-family: "Inter", sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #f8fafc;
+      text-align: left;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+    .cw {
+      color: #f8fafc;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band">
+      <div id="cg-0" class="cap-group"><span id="cw-w0" class="cw">What</span> <span id="cw-w1" class="cw">happens</span> <span id="cw-w2" class="cw">when</span> <span id="cw-w3" class="cw">you</span></div>
+      <div id="cg-1" class="cap-group"><span id="cw-w4" class="cw">click</span> <span id="cw-w5" class="cw">Pay</span> <span id="cw-w6" class="cw">twice?</span></div>
+      <div id="cg-2" class="cap-group"><span id="cw-w7" class="cw">Imagine</span> <span id="cw-w8" class="cw">paying</span> <span id="cw-w9" class="cw">500</span> <span id="cw-w10" class="cw">rupees</span></div>
+      <div id="cg-3" class="cap-group"><span id="cw-w11" class="cw">online.</span></div>
+      <div id="cg-4" class="cap-group"><span id="cw-w12" class="cw">You</span> <span id="cw-w13" class="cw">click</span> <span id="cw-w14" class="cw">Pay,</span></div>
+      <div id="cg-5" class="cap-group"><span id="cw-w15" class="cw">but</span> <span id="cw-w16" class="cw">the</span> <span id="cw-w17" class="cw">request</span> <span id="cw-w18" class="cw">times</span></div>
+      <div id="cg-6" class="cap-group"><span id="cw-w19" class="cw">out.</span></div>
+      <div id="cg-7" class="cap-group"><span id="cw-w20" class="cw">You</span> <span id="cw-w21" class="cw">click</span> <span id="cw-w22" class="cw">again.</span></div>
+      <div id="cg-8" class="cap-group"><span id="cw-w23" class="cw">Without</span> <span id="cw-w24" class="cw">protection,</span></div>
+      <div id="cg-9" class="cap-group"><span id="cw-w25" class="cw">you</span> <span id="cw-w26" class="cw">might</span> <span id="cw-w27" class="cw">get</span> <span id="cw-w28" class="cw">charged</span></div>
+      <div id="cg-10" class="cap-group"><span id="cw-w29" class="cw">twice.</span></div>
+      <div id="cg-11" class="cap-group"><span id="cw-w30" class="cw">This</span> <span id="cw-w31" class="cw">is</span> <span id="cw-w32" class="cw">where</span> <span id="cw-w33" class="cw">idempotency</span></div>
+      <div id="cg-12" class="cap-group"><span id="cw-w34" class="cw">keys</span> <span id="cw-w35" class="cw">come</span> <span id="cw-w36" class="cw">in.</span></div>
+      <div id="cg-13" class="cap-group"><span id="cw-w37" class="cw">The</span> <span id="cw-w38" class="cw">client</span> <span id="cw-w39" class="cw">sends</span> <span id="cw-w40" class="cw">a</span></div>
+      <div id="cg-14" class="cap-group"><span id="cw-w41" class="cw">unique</span> <span id="cw-w42" class="cw">key</span> <span id="cw-w43" class="cw">with</span> <span id="cw-w44" class="cw">the</span></div>
+      <div id="cg-15" class="cap-group"><span id="cw-w45" class="cw">payment</span> <span id="cw-w46" class="cw">request.</span></div>
+      <div id="cg-16" class="cap-group"><span id="cw-w47" class="cw">The</span> <span id="cw-w48" class="cw">server</span> <span id="cw-w49" class="cw">stores</span> <span id="cw-w50" class="cw">that</span></div>
+      <div id="cg-17" class="cap-group"><span id="cw-w51" class="cw">key</span> <span id="cw-w52" class="cw">and</span> <span id="cw-w53" class="cw">the</span> <span id="cw-w54" class="cw">result.</span></div>
+      <div id="cg-18" class="cap-group"><span id="cw-w55" class="cw">If</span> <span id="cw-w56" class="cw">the</span> <span id="cw-w57" class="cw">same</span> <span id="cw-w58" class="cw">request</span></div>
+      <div id="cg-19" class="cap-group"><span id="cw-w59" class="cw">arrives</span> <span id="cw-w60" class="cw">again</span> <span id="cw-w61" class="cw">with</span> <span id="cw-w62" class="cw">the</span></div>
+      <div id="cg-20" class="cap-group"><span id="cw-w63" class="cw">same</span> <span id="cw-w64" class="cw">idempotency</span> <span id="cw-w65" class="cw">key,</span></div>
+      <div id="cg-21" class="cap-group"><span id="cw-w66" class="cw">the</span> <span id="cw-w67" class="cw">server</span> <span id="cw-w68" class="cw">returns</span> <span id="cw-w69" class="cw">the</span></div>
+      <div id="cg-22" class="cap-group"><span id="cw-w70" class="cw">previous</span> <span id="cw-w71" class="cw">result</span> <span id="cw-w72" class="cw">instead</span> <span id="cw-w73" class="cw">of</span></div>
+      <div id="cg-23" class="cap-group"><span id="cw-w74" class="cw">processing</span> <span id="cw-w75" class="cw">the</span> <span id="cw-w76" class="cw">payment</span> <span id="cw-w77" class="cw">again.</span></div>
+      <div id="cg-24" class="cap-group"><span id="cw-w78" class="cw">This</span> <span id="cw-w79" class="cw">makes</span> <span id="cw-w80" class="cw">retries</span> <span id="cw-w81" class="cw">safe</span></div>
+      <div id="cg-25" class="cap-group"><span id="cw-w82" class="cw">and</span> <span id="cw-w83" class="cw">prevents</span> <span id="cw-w84" class="cw">duplicate</span> <span id="cw-w85" class="cw">transactions.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const spec = [["cg-0",0.08,0.962,[["w0",0.08,0.267],["w1",0.325,0.72],["w2",0.755,0.871],["w3",0.906,0.9119999999999999]]],["cg-1",0.982,2.409,[["w4",1.022,1.231],["w5",1.3,1.544],["w6",1.614,2.229]]],["cg-2",2.514,4.096,[["w7",2.554,2.984],["w8",3.019,3.228],["w9",3.309,3.75],["w10",3.796,4.046]]],["cg-3",4.116,4.886,[["w11",4.156,4.772]]],["cg-4",4.906,5.873,[["w12",4.946,5.074],["w13",5.132,5.352],["w14",5.41,5.823]]],["cg-5",5.893,7.01,[["w15",5.933,6.084],["w16",6.107,6.177],["w17",6.246,6.641],["w18",6.687,6.96]]],["cg-6",7.03,7.626,[["w19",7.07,7.477]]],["cg-7",7.646,8.737,[["w20",7.686,7.814],["w21",7.86,8.057],["w22",8.104,8.557]]],["cg-8",8.958,9.983,[["w23",8.998,9.311],["w24",9.358,9.933]]],["cg-9",10.003,11.039,[["w25",10.043,10.147],["w26",10.217,10.403],["w27",10.437,10.577],["w28",10.623,10.988999999999999]]],["cg-10",11.059,11.976,[["w29",11.099,11.796]]],["cg-11",12,13.686,[["w30",12.04,12.225],["w31",12.283,12.353],["w32",12.388,12.597],["w33",12.713,13.636]]],["cg-12",13.706,14.878,[["w34",13.746,14.095],["w35",14.164,14.35],["w36",14.396,14.698]]],["cg-13",14.983,15.996,[["w37",15.023,15.139],["w38",15.197,15.592],["w39",15.638,15.882],["w40",15.928,15.946]]],["cg-14",16.016,16.983,[["w41",16.056,16.428],["w42",16.474,16.718],["w43",16.776,16.904],["w44",16.939,16.933]]],["cg-15",17.003,18.098,[["w45",17.043,17.345],["w46",17.391,17.983]]],["cg-16",18.118,19.084,[["w47",18.158,18.274],["w48",18.332,18.587],["w49",18.622,18.901],["w50",18.935,19.034]]],["cg-17",19.104,20.404,[["w51",19.144,19.33],["w52",19.4,19.504],["w53",19.551,19.62],["w54",19.667,20.224]]],["cg-18",20.428,21.395,[["w55",20.468,20.607],["w56",20.654,20.735],["w57",20.793,21.002],["w58",21.037,21.345]]],["cg-19",21.415,22.475,[["w59",21.455,21.815],["w60",21.861,22.186],["w61",22.256,22.384],["w62",22.418,22.425]]],["cg-20",22.495,24.286,[["w63",22.535,22.825],["w64",22.894,23.719],["w65",23.788,24.172]]],["cg-21",24.306,25.342,[["w66",24.346,24.45],["w67",24.508,24.764],["w68",24.81,25.228],["w69",25.286,25.291999999999998]]],["cg-22",25.362,26.666,[["w70",25.402,25.785],["w71",25.832,26.203],["w72",26.273,26.586],["w73",26.61,26.616]]],["cg-23",26.686,28.473,[["w74",26.726,27.283],["w75",27.329,27.399],["w76",27.434,27.771],["w77",27.817,28.293]]],["cg-24",28.578,29.963,[["w78",28.618,28.815],["w79",28.885,29.071],["w80",29.117,29.57],["w81",29.617,29.913]]],["cg-25",29.983,32.362,[["w82",30.023,30.151],["w83",30.209,30.58],["w84",30.638,31.114],["w85",31.137,32.182]]]];
+    for (const [id, start, end, wList] of spec) {
+      const sel = "#" + id;
+      tl.set(sel, { opacity: 0, visibility: "visible" }, start);
+      tl.to(sel, { opacity: 1, duration: 0.1, ease: "power3.out" }, start);
+      for (const [wid, ws, we] of wList) {
+        tl.set("#cw-" + wid, { color: "#F59E0B" }, ws);
+        tl.set("#cw-" + wid, { color: "#F8FAFC" }, we);
+      }
+      tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, Math.max(start + 0.12, Number((end - 0.1).toFixed(3))));
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

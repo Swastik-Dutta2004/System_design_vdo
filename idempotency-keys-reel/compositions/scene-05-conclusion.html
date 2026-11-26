@@ -1,0 +1,174 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+    }
+
+    .sanctum-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.2) 0%, rgba(245, 158, 11, 0.08) 45%, transparent 74%),
+        #0e1525;
+      box-shadow: inset 0 0 180px rgba(9, 13, 22, 0.68);
+    }
+
+    #s5-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 480px 680px;
+    }
+
+    .s5-title-clip {
+      position: absolute;
+      left: 120px;
+      top: 294px;
+      width: 760px;
+      z-index: 20;
+    }
+
+    .s5-headline {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .s5-headline .gold {
+      color: #f59e0b;
+    }
+
+    .s5-subline {
+      margin-top: 10px;
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #34d399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05" data-width="1080" data-height="1920">
+    <div class="sanctum-bg" data-layout-ignore></div>
+
+    <div id="s5-cam">
+      <svg style="position:absolute;inset:0;width:1080px;height:1920px;" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="s5-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.55" />
+          </filter>
+          <filter id="s5-glow-gold" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Isometric Grid Floor -->
+        <g opacity="0.22" stroke="#334155" stroke-width="2">
+          <line x1="100" y1="1150" x2="980" y2="1150" />
+          <line x1="160" y1="950" x2="920" y2="950" />
+          <line x1="230" y1="750" x2="850" y2="750" />
+          <line x1="480" y1="440" x2="480" y2="1240" />
+          <line x1="480" y1="440" x2="140" y2="1240" />
+          <line x1="480" y1="440" x2="860" y2="1240" />
+        </g>
+
+        <!-- Full Architecture Connectors (clean gap between x=365 and x=495) -->
+        <line x1="362" y1="538" x2="495" y2="610" stroke="#F59E0B" stroke-width="4" stroke-opacity="0.45" />
+        <line x1="362" y1="585" x2="495" y2="635" stroke="#F59E0B" stroke-width="4" stroke-opacity="0.45" />
+        <line x1="362" y1="632" x2="495" y2="660" stroke="#F59E0B" stroke-width="4" stroke-opacity="0.45" />
+        <line x1="635" y1="765" x2="635" y2="875" stroke="#10B981" stroke-width="8" stroke-opacity="0.5" />
+
+        <!-- Left: Consistent Character Aarav + Compact Paid Phone (x=120..360, zero overlap!) -->
+        <g id="s5-aarav" filter="url(#s5-shadow)">
+          <path d="M120 795 C120 708 148 662 190 656 L224 656 C258 662 278 708 282 795 Z" fill="#E07A5F" stroke="#090D16" stroke-width="4" />
+          <path d="M168 656 Q207 688 246 656" fill="#C45D43" stroke="#090D16" stroke-width="3.5" />
+          <rect x="190" y="622" width="34" height="40" rx="12" fill="#D99B72" stroke="#090D16" stroke-width="4" />
+          <rect x="160" y="518" width="96" height="114" rx="44" fill="#D99B72" stroke="#090D16" stroke-width="4" />
+          <path d="M154 566 C148 516 170 484 212 484 C250 484 266 512 260 546 C248 524 226 520 198 528 C180 534 166 544 162 564 Z" fill="#1E293B" stroke="#090D16" stroke-width="4" />
+          <circle cx="198" cy="570" r="5.5" fill="#0F172A" />
+          <circle cx="230" cy="570" r="5.5" fill="#0F172A" />
+          <path d="M196 598 Q214 612 232 598" stroke="#090D16" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Mini Phone Receipt (x=252..362) -->
+          <rect x="252" y="518" width="110" height="178" rx="16" fill="#1E293B" stroke="#090D16" stroke-width="4" />
+          <rect x="260" y="528" width="94" height="156" rx="11" fill="#0F172A" />
+          <circle cx="307" cy="568" r="19" fill="#10B981" />
+          <path d="M297 568 L305 576 L318 560" stroke="#06281E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="307" y="614" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="22" font-weight="900" data-layout-ignore>₹500</text>
+          <text x="307" y="638" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="800" data-layout-ignore>PAID ONCE</text>
+          <text x="307" y="660" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" data-layout-ignore>txn_abc123</text>
+        </g>
+
+        <!-- Clean Middle Lane: 3 Retry Pills (x=378..478, zero overlap with Phone or Server!) -->
+        <g id="s5-r1" filter="url(#s5-glow-gold)">
+          <rect x="378" y="520" width="102" height="34" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5" />
+          <text x="429" y="543" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" data-layout-ignore>REQ #1 →</text>
+        </g>
+        <g id="s5-r2" filter="url(#s5-glow-gold)">
+          <rect x="378" y="568" width="102" height="34" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5" />
+          <text x="429" y="591" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" data-layout-ignore>RETRY #2 →</text>
+        </g>
+        <g id="s5-r3" filter="url(#s5-glow-gold)">
+          <rect x="378" y="616" width="102" height="34" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5" />
+          <text x="429" y="639" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="14" font-weight="800" data-layout-ignore>RETRY #3 →</text>
+        </g>
+
+        <!-- Right: Payment Server + Ledger Stack (x=495..820 above y=840, wait: vault below y=840 stays <= 775!) -->
+        <g id="s5-sentinel" filter="url(#s5-shadow)">
+          <rect x="495" y="535" width="325" height="225" rx="22" fill="#162033" stroke="#F59E0B" stroke-width="4" />
+          <text x="518" y="578" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" data-layout-ignore>SERVER + LEDGER</text>
+          <rect x="516" y="598" width="283" height="64" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2" />
+          <text x="530" y="637" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" data-layout-ignore>key: txn_abc123 → 200 OK</text>
+          <rect x="516" y="678" width="283" height="56" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="2.5" />
+          <text x="657" y="713" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="18" font-weight="900" data-layout-ignore>RETRIES RETURN CACHED</text>
+        </g>
+
+        <!-- Bottom Right: Bank Vault (x=440..772, strictly <= 780 below y=840!) -->
+        <g id="s5-vault" filter="url(#s5-shadow)">
+          <rect x="440" y="875" width="332" height="150" rx="22" fill="#121D2E" stroke="#10B981" stroke-width="4" />
+          <text x="462" y="918" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700" data-layout-ignore>BANK SETTLEMENT</text>
+          <g id="s5-coin" filter="url(#s5-glow-gold)">
+            <circle cx="498" cy="968" r="28" fill="#F59E0B" stroke="#090D16" stroke-width="3.5" />
+            <text x="498" y="978" text-anchor="middle" fill="#090D16" font-family="Archivo Black, sans-serif" font-size="24" data-layout-ignore>₹</text>
+          </g>
+          <text x="542" y="966" fill="#F8FAFC" font-family="Archivo Black, sans-serif" font-size="30">1x ₹500</text>
+          <text x="542" y="998" fill="#34D399" font-family="Inter, sans-serif" font-size="18" font-weight="800" data-layout-ignore>0 Duplicate Charges</text>
+        </g>
+      </svg>
+
+      <!-- Conclusion Headline Lockup (lands cleanly at 0.25s and holds steady!) -->
+      <div id="s5-title-clip" class="clip s5-title-clip" data-start="0.05" data-duration="7.45" data-track-index="1">
+        <div id="s5-title-inner">
+          <div id="s5-headline" class="s5-headline">Same Key <span class="gold">→</span> Same Result</div>
+          <div id="s5-subline" class="s5-subline">Safe Retries. No Duplicate Charges.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-cam", { scale: 1.14, x: -45, y: -30, opacity: 0.75 }, { scale: 1.0, x: 0, y: 0, opacity: 1, duration: 2.3, ease: "power2.inOut" }, 0);
+
+    tl.fromTo("#s5-headline", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0.15);
+    tl.fromTo("#s5-subline", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 1.65);
+
+    tl.fromTo("#s5-r1", { x: -10, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.35);
+    tl.fromTo("#s5-r2", { x: -10, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s5-r3", { x: -10, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.95);
+
+    tl.fromTo("#s5-coin", { y: -36, scale: 0.5, opacity: 0, transformOrigin: "498px 968px" }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 1.25);
+
+    window.__timelines["scene-05"] = tl;
+  </script>
+</template>

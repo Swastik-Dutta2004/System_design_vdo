@@ -1,0 +1,271 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+    }
+
+    .room-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255, 179, 107, 0.28) 0%, rgba(255, 179, 107, 0.06) 38%, transparent 66%),
+        radial-gradient(circle at 75% 75%, rgba(16, 185, 129, 0.14) 0%, transparent 55%),
+        #1a1423;
+      box-shadow: inset 0 0 180px rgba(9, 13, 22, 0.72);
+    }
+
+    #cam-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 600px 760px;
+    }
+
+    .hook-title-wrap {
+      position: absolute;
+      left: 120px;
+      top: 298px;
+      width: 760px;
+      z-index: 20;
+    }
+
+    .hook-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .hook-title .accent {
+      color: #f59e0b;
+    }
+
+    .word-span {
+      display: inline-block;
+    }
+
+    .scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    .dive-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 610px 835px, #ef4444 0%, #f59e0b 45%, #0e1525 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01" data-width="1080" data-height="1920">
+    <div class="room-bg" data-layout-ignore></div>
+
+    <div id="cam-stage">
+      <!-- Illustrated 2.5D Room + Aarav + Smartphone -->
+      <svg class="scene-svg" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s1-desk" x1="0" y1="1020" x2="0" y2="1400" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#2B213A" />
+            <stop offset="1" stop-color="#140F1D" />
+          </linearGradient>
+          <linearGradient id="s1-screen" x1="420" y1="450" x2="780" y2="1030" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#131D31" />
+            <stop offset="1" stop-color="#0B111E" />
+          </linearGradient>
+          <linearGradient id="s1-lamp-beam" x1="180" y1="220" x2="560" y2="950" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFB36B" stop-opacity="0.22" />
+            <stop offset="1" stop-color="#FFB36B" stop-opacity="0" />
+          </linearGradient>
+          <filter id="s1-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.55" />
+          </filter>
+        </defs>
+
+        <!-- Architectural room window & evening desk silhouette -->
+        <rect x="640" y="210" width="290" height="420" rx="14" fill="#121829" stroke="#2B354F" stroke-width="4" />
+        <line x1="785" y1="210" x2="785" y2="630" stroke="#2B354F" stroke-width="4" />
+        <line x1="640" y1="420" x2="930" y2="420" stroke="#2B354F" stroke-width="4" />
+        <circle cx="855" cy="295" r="24" fill="#FDE68A" opacity="0.25" />
+
+        <!-- Desk surface -->
+        <path d="M0 1050 L1080 990 L1080 1920 L0 1920 Z" fill="url(#s1-desk)" stroke="#090D16" stroke-width="4" />
+        <polygon points="150,240 270,240 620,1030 40,1030" fill="url(#s1-lamp-beam)" />
+
+        <!-- Character: Aarav (Consistent Rig) -->
+        <g id="s1-aarav" filter="url(#s1-shadow)">
+          <path d="M125 1120 C125 940 185 835 280 825 L355 825 C430 835 465 920 475 1120 Z" fill="#E07A5F" stroke="#090D16" stroke-width="5" />
+          <path d="M235 825 Q305 885 375 825" fill="#C45D43" stroke="#090D16" stroke-width="4" />
+          <line x1="275" y1="860" x2="270" y2="950" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
+          <line x1="335" y1="860" x2="342" y2="945" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
+          <rect x="275" y="768" width="60" height="72" rx="22" fill="#D99B72" stroke="#090D16" stroke-width="5" />
+
+          <g id="s1-aarav-head">
+            <ellipse cx="212" cy="692" rx="18" ry="26" fill="#C9885E" stroke="#090D16" stroke-width="5" />
+            <rect x="215" y="575" width="176" height="205" rx="78" fill="#D99B72" stroke="#090D16" stroke-width="5" />
+            <path d="M206 660 C196 575 235 515 312 515 C382 515 408 565 398 625 C375 590 340 582 290 595 C258 604 234 622 224 656 Z" fill="#1E293B" stroke="#090D16" stroke-width="5" />
+            <g id="s1-eyes">
+              <ellipse cx="298" cy="672" rx="11" ry="13" fill="#0F172A" />
+              <circle cx="302" cy="667" r="3.5" fill="#FFFFFF" />
+              <ellipse cx="356" cy="672" rx="11" ry="13" fill="#0F172A" />
+              <circle cx="360" cy="667" r="3.5" fill="#FFFFFF" />
+            </g>
+            <path id="s1-brow-l" d="M278 644 Q298 634 316 644" stroke="#090D16" stroke-width="6" stroke-linecap="round" />
+            <path id="s1-brow-r" d="M338 644 Q356 634 374 644" stroke="#090D16" stroke-width="6" stroke-linecap="round" />
+            <path d="M332 678 L342 706 L326 710" stroke="#9A603E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s1-mouth-calm" d="M298 738 Q326 752 354 736" stroke="#090D16" stroke-width="5" stroke-linecap="round" />
+            <path id="s1-mouth-tense" d="M300 745 Q326 732 352 745" stroke="#090D16" stroke-width="5" stroke-linecap="round" opacity="0" />
+            <g id="s1-sweat" opacity="0">
+              <path d="M188 618 C188 618 175 642 188 652 C201 642 188 618 188 618 Z" fill="#38BDF8" stroke="#090D16" stroke-width="3" />
+              <path d="M168 658 C168 658 158 676 168 684 C178 676 168 658 168 658 Z" fill="#38BDF8" stroke="#090D16" stroke-width="3" />
+            </g>
+          </g>
+
+          <path d="M210 925 Q265 965 440 940 L455 985 Q275 1030 180 990 Z" fill="#E07A5F" stroke="#090D16" stroke-width="5" />
+          <rect x="425" y="925" width="46" height="58" rx="18" fill="#D99B72" stroke="#090D16" stroke-width="5" />
+        </g>
+
+        <!-- Smartphone Checkout Device -->
+        <g id="s1-phone" filter="url(#s1-shadow)">
+          <rect x="442" y="452" width="388" height="638" rx="44" fill="#1E293B" stroke="#090D16" stroke-width="6" />
+          <rect x="448" y="458" width="376" height="626" rx="39" stroke="#475569" stroke-width="2" />
+          <rect x="462" y="476" width="348" height="590" rx="28" fill="url(#s1-screen)" />
+          <rect x="588" y="492" width="96" height="22" rx="11" fill="#090D16" />
+
+          <!-- Phone Screen UI -->
+          <text x="492" y="562" fill="#94A3B8" font-family="Inter, sans-serif" font-size="22" font-weight="700" data-layout-ignore>QUICKCART PAY</text>
+          <text x="492" y="600" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="28" font-weight="800">Order #4821</text>
+
+          <rect x="490" y="624" width="292" height="140" rx="18" fill="#182338" stroke="#2A3B5C" stroke-width="2" />
+          <text x="514" y="666" fill="#94A3B8" font-family="Inter, sans-serif" font-size="20" font-weight="600" data-layout-ignore>TOTAL PAYABLE</text>
+          <text x="514" y="732" fill="#F8FAFC" font-family="Archivo Black, sans-serif" font-size="56">₹500</text>
+          <text x="684" y="732" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" data-layout-ignore>.00</text>
+
+          <!-- Timeout Warning Toast inside phone -->
+          <g id="s1-timeout-toast" opacity="0">
+            <rect x="486" y="782" width="300" height="60" rx="12" fill="#3B151B" stroke="#EF4444" stroke-width="2.5" />
+            <circle cx="514" cy="812" r="11" fill="#EF4444" />
+            <text x="510" y="819" fill="#FFF" font-family="Inter, sans-serif" font-size="16" font-weight="900" data-layout-ignore>!</text>
+            <text x="536" y="819" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" data-layout-ignore>TIMED OUT</text>
+          </g>
+
+          <!-- Pay ₹500 Button Group -->
+          <g id="s1-pay-btn">
+            <rect id="s1-btn-bg" x="490" y="866" width="292" height="92" rx="20" fill="#10B981" stroke="#090D16" stroke-width="3" />
+            <text id="s1-btn-label" x="636" y="924" text-anchor="middle" fill="#06281E" font-family="Archivo Black, sans-serif" font-size="32"><tspan>PAY ₹</tspan><tspan dx="8">500</tspan></text>
+
+            <g id="s1-spinner" opacity="0">
+              <circle cx="546" cy="912" r="15" stroke="#06281E" stroke-width="5" stroke-opacity="0.25" />
+              <path id="s1-spin-arc" d="M546 897 A15 15 0 0 1 561 912" stroke="#06281E" stroke-width="5" stroke-linecap="round" />
+              <text x="574" y="921" fill="#06281E" font-family="Inter, sans-serif" font-size="26" font-weight="800" data-layout-ignore>Processing...</text>
+            </g>
+          </g>
+
+          <circle id="s1-tap-ring" cx="655" cy="912" r="18" stroke="#FFFFFF" stroke-width="5" opacity="0" />
+
+          <g id="s1-retry-badge" opacity="0">
+            <rect x="504" y="974" width="264" height="46" rx="12" fill="#EF4444" />
+            <text x="636" y="1005" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="22" font-weight="800" data-layout-ignore>2ND CLICK SENT!</text>
+          </g>
+        </g>
+
+        <!-- Articulated Right Hand / Thumb tapping Pay -->
+        <g id="s1-thumb" filter="url(#s1-shadow)">
+          <path
+            d="M780 995 C815 950 855 960 880 1005 L940 1130 L820 1175 L735 1030 C715 995 660 950 648 925 C640 908 656 892 678 902 C715 918 755 962 780 995 Z"
+            fill="#D99B72"
+            stroke="#090D16"
+            stroke-width="5"
+          />
+          <ellipse cx="668" cy="916" rx="11" ry="7" transform="rotate(-24 668 916)" fill="#EAC0A2" />
+        </g>
+      </svg>
+
+      <!-- Hook Title -->
+      <div id="s1-title-clip" class="clip hook-title-wrap" data-start="0" data-duration="2.9" data-track-index="1">
+        <div id="s1-title-inner" class="hook-title">
+          <span class="word-span" id="s1-w1">What</span>
+          <span class="word-span" id="s1-w2">happens</span>
+          <span class="word-span" id="s1-w3">when</span><br />
+          <span class="word-span" id="s1-w4">you</span>
+          <span class="word-span" id="s1-w5">click</span>
+          <span class="word-span accent" id="s1-w6">Pay</span>
+          <span class="word-span accent" id="s1-w7">twice?</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s1-dive-flash" class="dive-flash" data-layout-ignore></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      ["#s1-w1", "#s1-w2", "#s1-w3", "#s1-w4", "#s1-w5", "#s1-w6", "#s1-w7"],
+      { opacity: 0.9, filter: "blur(2px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.04, ease: "power4.out" },
+      0.0,
+    );
+
+    tl.fromTo("#s1-eyes", { scaleY: 1, transformOrigin: "center" }, { scaleY: 0.08, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.inOut" }, 1.45);
+    tl.fromTo("#s1-aarav-head", { rotation: 0, transformOrigin: "305px 770px" }, { rotation: 2.5, duration: 0.45, ease: "power2.out" }, 1.8);
+
+    tl.fromTo(
+      "#s1-title-inner",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" },
+      2.55,
+    );
+
+    tl.fromTo(
+      "#cam-stage",
+      { scale: 1, x: 0, y: 0 },
+      { scale: 1.16, x: -70, y: -30, duration: 1.8, ease: "power2.inOut" },
+      2.6,
+    );
+
+    tl.fromTo(
+      "#s1-thumb",
+      { x: 35, y: -25, rotation: 4, transformOrigin: "820px 1050px" },
+      { x: 0, y: 8, rotation: -3, duration: 0.22, ease: "power3.out" },
+      5.0,
+    );
+    tl.fromTo("#s1-pay-btn", { scale: 1, transformOrigin: "636px 912px" }, { scale: 0.94, duration: 0.1, ease: "power2.in" }, 5.22);
+    tl.to("#s1-pay-btn", { scale: 1, duration: 0.22, ease: "back.out(1.6)" }, 5.32);
+    tl.fromTo("#s1-tap-ring", { opacity: 0.9, scale: 0.5, transformOrigin: "center" }, { opacity: 0, scale: 2.8, duration: 0.45, ease: "power2.out", immediateRender: false }, 5.22);
+
+    tl.to("#s1-thumb", { x: 48, y: -10, rotation: 6, duration: 0.35, ease: "power2.out" }, 5.45);
+    tl.fromTo("#s1-btn-label", { opacity: 1 }, { opacity: 0, duration: 0.1 }, 5.4);
+    tl.fromTo("#s1-spinner", { opacity: 0 }, { opacity: 1, duration: 0.14 }, 5.45);
+    tl.fromTo("#s1-spin-arc", { rotation: 0, transformOrigin: "546px 912px" }, { rotation: 540, duration: 1.05, ease: "none" }, 5.45);
+
+    tl.fromTo("#s1-btn-bg", { fill: "#10B981" }, { fill: "#F59E0B", duration: 0.18 }, 6.5);
+    tl.fromTo("#s1-timeout-toast", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 6.55);
+    tl.fromTo("#s1-brow-l", { y: 0, rotation: 0, transformOrigin: "center" }, { y: 4, rotation: 14, duration: 0.2 }, 6.6);
+    tl.fromTo("#s1-brow-r", { y: 0, rotation: 0, transformOrigin: "center" }, { y: 4, rotation: -14, duration: 0.2 }, 6.6);
+    tl.to("#s1-mouth-calm", { opacity: 0, duration: 0.12 }, 6.6);
+    tl.to("#s1-mouth-tense", { opacity: 1, duration: 0.15 }, 6.65);
+    tl.fromTo("#s1-sweat", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(1.5)" }, 6.75);
+
+    tl.to("#s1-thumb", { x: -4, y: 12, rotation: -5, duration: 0.18, ease: "power3.in" }, 7.6);
+    tl.to("#s1-btn-bg", { fill: "#EF4444", duration: 0.12 }, 7.78);
+    tl.to("#s1-pay-btn", { scale: 0.92, duration: 0.08, ease: "power2.in" }, 7.78);
+    tl.to("#s1-pay-btn", { scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 7.86);
+    tl.fromTo("#s1-tap-ring", { opacity: 1, scale: 0.4, stroke: "#FCA5A5" }, { opacity: 0, scale: 3.4, duration: 0.4, ease: "power2.out", immediateRender: false }, 7.78);
+    tl.fromTo("#s1-retry-badge", { opacity: 0, scale: 0.8, transformOrigin: "center" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.5)" }, 7.85);
+
+    tl.to("#cam-stage", { scale: 3.6, x: -340, y: -420, duration: 0.5, ease: "power3.in" }, 8.3);
+    tl.fromTo("#s1-dive-flash", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.in" }, 8.45);
+
+    window.__timelines["scene-01"] = tl;
+  </script>
+</template>
