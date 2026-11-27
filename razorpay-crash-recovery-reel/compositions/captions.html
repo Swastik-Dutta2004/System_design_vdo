@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: "Inter", sans-serif;
+    }
+    #cap-band {
+      position: absolute;
+      left: 70px;
+      top: 1375px;
+      width: 940px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: fit-content;
+      max-width: 920px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 16px 32px;
+      border-radius: 20px;
+      background: rgba(9, 13, 22, 0.88);
+      border: 2.5px solid rgba(99, 102, 241, 0.5);
+      font-family: "Inter", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #f8fafc;
+      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .cw {
+      color: #f8fafc;
+    }
+    .cw.key-term {
+      color: #60a5fa;
+      text-decoration: underline;
+      text-decoration-color: rgba(96, 165, 250, 0.55);
+      text-underline-offset: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-band">
+      <div id="cg-0" class="cap-group"><span id="cw-w0" class="cw">A</span> <span id="cw-w1" class="cw">customer</span> <span id="cw-w2" class="cw">clicks</span></div>
+      <div id="cg-1" class="cap-group"><span id="cw-w3" class="cw">Pay</span> <span id="cw-w4" class="cw">500.</span></div>
+      <div id="cg-2" class="cap-group"><span id="cw-w5" class="cw">Your</span> <span id="cw-w6" class="cw">backend</span> <span id="cw-w7" class="cw">calls</span> <span id="cw-w8" class="cw key-term">Razorpay—</span></div>
+      <div id="cg-3" class="cap-group"><span id="cw-w9" class="cw">and</span> <span id="cw-w10" class="cw">suddenly,</span></div>
+      <div id="cg-4" class="cap-group"><span id="cw-w11" class="cw">the</span> <span id="cw-w12" class="cw">server</span> <span id="cw-w13" class="cw key-term">crashes.</span></div>
+      <div id="cg-5" class="cap-group"><span id="cw-w14" class="cw">Your</span> <span id="cw-w15" class="cw">backend</span> <span id="cw-w16" class="cw">is</span> <span id="cw-w17" class="cw">down.</span></div>
+      <div id="cg-6" class="cap-group"><span id="cw-w18" class="cw">Did</span> <span id="cw-w19" class="cw key-term">Razorpay</span> <span id="cw-w20" class="cw">create</span> <span id="cw-w21" class="cw">the</span></div>
+      <div id="cg-7" class="cap-group"><span id="cw-w22" class="cw">order?</span></div>
+      <div id="cg-8" class="cap-group"><span id="cw-w23" class="cw">Did</span> <span id="cw-w24" class="cw">your</span> <span id="cw-w25" class="cw">database</span> <span id="cw-w26" class="cw">save</span></div>
+      <div id="cg-9" class="cap-group"><span id="cw-w27" class="cw">it?</span></div>
+      <div id="cg-10" class="cap-group"><span id="cw-w28" class="cw">When</span> <span id="cw-w29" class="cw">it</span> <span id="cw-w30" class="cw">restarts</span> <span id="cw-w31" class="cw">and</span></div>
+      <div id="cg-11" class="cap-group"><span id="cw-w32" class="cw">blindly</span> <span id="cw-w33" class="cw">retries,</span></div>
+      <div id="cg-12" class="cap-group"><span id="cw-w34" class="cw key-term">Razorpay</span> <span id="cw-w35" class="cw">spins</span> <span id="cw-w36" class="cw">up</span> <span id="cw-w37" class="cw">a</span></div>
+      <div id="cg-13" class="cap-group"><span id="cw-w38" class="cw">second</span> <span id="cw-w39" class="cw">order—</span></div>
+      <div id="cg-14" class="cap-group"><span id="cw-w40" class="cw key-term">duplicate</span> <span id="cw-w41" class="cw key-term">orders</span> <span id="cw-w42" class="cw">from</span> <span id="cw-w43" class="cw">one</span></div>
+      <div id="cg-15" class="cap-group"><span id="cw-w44" class="cw">attempt.</span></div>
+      <div id="cg-16" class="cap-group"><span id="cw-w45" class="cw">Use</span> <span id="cw-w46" class="cw key-term">idempotency</span> <span id="cw-w47" class="cw">and</span> <span id="cw-w48" class="cw key-term">recovery.</span></div>
+      <div id="cg-17" class="cap-group"><span id="cw-w49" class="cw">Update</span> <span id="cw-w50" class="cw key-term">PaymentOrder</span> <span id="cw-w51" class="cw">before</span> <span id="cw-w52" class="cw">calling</span></div>
+      <div id="cg-18" class="cap-group"><span id="cw-w53" class="cw key-term">Razorpay:</span></div>
+      <div id="cg-19" class="cap-group"><span id="cw-w54" class="cw">pending,</span></div>
+      <div id="cg-20" class="cap-group"><span id="cw-w55" class="cw">creating,</span></div>
+      <div id="cg-21" class="cap-group"><span id="cw-w56" class="cw">then</span> <span id="cw-w57" class="cw">calling</span> <span id="cw-w58" class="cw">with</span> <span id="cw-w59" class="cw">your</span></div>
+      <div id="cg-22" class="cap-group"><span id="cw-w60" class="cw">key.</span></div>
+      <div id="cg-23" class="cap-group"><span id="cw-w61" class="cw">If</span> <span id="cw-w62" class="cw">it</span> <span id="cw-w63" class="cw key-term">crashes</span> <span id="cw-w64" class="cw key-term">uncertain,</span></div>
+      <div id="cg-24" class="cap-group"><span id="cw-w65" class="cw key-term">reconcile</span> <span id="cw-w66" class="cw">first—</span></div>
+      <div id="cg-25" class="cap-group"><span id="cw-w67" class="cw">never</span> <span id="cw-w68" class="cw">blindly</span> <span id="cw-w69" class="cw">retry—</span></div>
+      <div id="cg-26" class="cap-group"><span id="cw-w70" class="cw">then</span> <span id="cw-w71" class="cw">save</span> <span id="cw-w72" class="cw">the</span> <span id="cw-w73" class="cw">real</span></div>
+      <div id="cg-27" class="cap-group"><span id="cw-w74" class="cw">order</span> <span id="cw-w75" class="cw">ID.</span></div>
+      <div id="cg-28" class="cap-group"><span id="cw-w76" class="cw">Customer,</span></div>
+      <div id="cg-29" class="cap-group"><span id="cw-w77" class="cw">Backend,</span></div>
+      <div id="cg-30" class="cap-group"><span id="cw-w78" class="cw key-term">Razorpay,</span></div>
+      <div id="cg-31" class="cap-group"><span id="cw-w79" class="cw">and</span> <span id="cw-w80" class="cw">Database</span> <span id="cw-w81" class="cw">stay</span> <span id="cw-w82" class="cw">synced.</span></div>
+      <div id="cg-32" class="cap-group"><span id="cw-w83" class="cw">Reliable</span> <span id="cw-w84" class="cw">payment</span> <span id="cw-w85" class="cw">systems</span> <span id="cw-w86" class="cw">are</span></div>
+      <div id="cg-33" class="cap-group"><span id="cw-w87" class="cw">built</span> <span id="cw-w88" class="cw">for</span> <span id="cw-w89" class="cw">failures,</span></div>
+      <div id="cg-34" class="cap-group"><span id="cw-w90" class="cw">not</span> <span id="cw-w91" class="cw">just</span> <span id="cw-w92" class="cw">success.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const spec = [["cg-0",0.1,1.078,[["w0",0.1,0.16,0],["w1",0.186,0.557,0],["w2",0.604,0.929,0]]],["cg-1",1.098,2.262,[["w3",1.138,1.382,0],["w4",1.451,2.206,0]]],["cg-2",2.282,4.042,[["w5",2.322,2.496,0],["w6",2.543,2.984,0],["w7",3.065,3.332,0],["w8",3.402,3.992,1]]],["cg-3",4.062,4.863,[["w9",4.102,4.365,0],["w10",4.447,4.813000000000001,0]]],["cg-4",4.883,6.31,[["w11",4.923,4.992,0],["w12",5.05,5.352,0],["w13",5.422,6.13,1]]],["cg-5",6.415,8.028,[["w14",6.455,6.618,0],["w15",6.676,7.105,0],["w16",7.163,7.256,0],["w17",7.338,7.848,0]]],["cg-6",8.087,9.298,[["w18",8.127,8.278,0],["w19",8.348,8.87,1],["w20",8.928,9.207,0],["w21",9.23,9.248,0]]],["cg-7",9.318,9.901,[["w22",9.358,9.787,0]]],["cg-8",9.921,10.935,[["w23",9.961,10.101,0],["w24",10.136,10.24,0],["w25",10.286,10.704,0],["w26",10.728,10.885,0]]],["cg-9",10.955,11.384,[["w27",10.995,11.204,0]]],["cg-10",11.407,12.641,[["w28",11.447,11.633,0],["w29",11.668,11.738,0],["w30",11.807,12.481,0],["w31",12.527,12.591,0]]],["cg-11",12.661,14.1,[["w32",12.701,13.119,0],["w33",13.189,13.92,0]]],["cg-12",14.205,15.52,[["w34",14.245,14.733,1],["w35",14.803,15.151,0],["w36",15.221,15.337,0],["w37",15.418,15.469999999999999,0]]],["cg-13",15.54,16.293,[["w38",15.58,15.917,0],["w39",15.963,16.243,0]]],["cg-14",16.313,17.83,[["w40",16.353,17.055,1],["w41",17.089,17.391,1],["w42",17.426,17.577,0],["w43",17.67,17.779999999999998,0]]],["cg-15",17.85,18.581,[["w44",17.89,18.401,0]]],["cg-16",18.744,20.694,[["w45",18.784,19.005,0],["w46",19.028,19.678,1],["w47",19.736,19.818,0],["w48",19.876,20.514,1]]],["cg-17",20.799,22.498,[["w49",20.839,21.211,0],["w50",21.246,21.803,1],["w51",21.873,22.163,0],["w52",22.209,22.448,0]]],["cg-18",22.518,23.446,[["w53",22.558,23.266,1]]],["cg-19",23.505,23.984,[["w54",23.545,23.934,0]]],["cg-20",24.004,24.68,[["w55",24.044,24.63,0]]],["cg-21",24.7,25.586,[["w56",24.74,24.915,0],["w57",24.996,25.321,0],["w58",25.356,25.46,0],["w59",25.495,25.535999999999998,0]]],["cg-22",25.606,26.256,[["w60",25.646,26.076,0]]],["cg-23",26.639,28.233,[["w61",26.679,26.819,0],["w62",26.877,26.936999999999998,0],["w63",26.981,27.376,1],["w64",27.445,28.084,1]]],["cg-24",28.253,29.353,[["w65",28.293,28.874,1],["w66",28.943,29.303,0]]],["cg-25",29.373,30.793,[["w67",29.413,29.884,0],["w68",29.942,30.313,0],["w69",30.382,30.743,0]]],["cg-26",30.813,31.925,[["w70",30.853,31.23,0],["w71",31.3,31.532,0],["w72",31.567,31.636,0],["w73",31.706,31.875,0]]],["cg-27",31.945,32.919,[["w74",31.985,32.228,0],["w75",32.298,32.739,0]]],["cg-28",33.14,33.678,[["w76",33.18,33.628,0]]],["cg-29",33.698,34.27,[["w77",33.738,34.220000000000006,0]]],["cg-30",34.29,34.816,[["w78",34.33,34.766000000000005,1]]],["cg-31",34.836,36.472,[["w79",34.876,34.957,0],["w80",34.992,35.468,0],["w81",35.491,35.723,0],["w82",35.816,36.292,0]]],["cg-32",36.693,37.939,[["w83",36.733,37.198,0],["w84",37.232,37.499,0],["w85",37.523,37.836,0],["w86",37.871,37.889,0]]],["cg-33",37.959,39.212,[["w87",37.999,38.184,0],["w88",38.231,38.347,0],["w89",38.417,39.032,0]]],["cg-34",39.236,40.907,[["w90",39.276,39.52,0],["w91",39.589,39.833,0],["w92",39.879,40.727,0]]]];
+    for (const [id, start, end, wList] of spec) {
+      const sel = "#" + id;
+      tl.set(sel, { opacity: 0, visibility: "visible" }, start);
+      tl.to(sel, { opacity: 1, duration: 0.1, ease: "power3.out" }, start);
+      for (const [wid, ws, we, isKey] of wList) {
+        tl.set("#cw-" + wid, { color: isKey ? "#A78BFA" : "#34D399" }, ws);
+        tl.set("#cw-" + wid, { color: isKey ? "#60A5FA" : "#F8FAFC" }, we);
+      }
+      tl.to(sel, { opacity: 0, duration: 0.1, ease: "power2.in" }, Math.max(start + 0.12, Number((end - 0.1).toFixed(3))));
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

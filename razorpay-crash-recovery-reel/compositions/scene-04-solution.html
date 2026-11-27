@@ -1,0 +1,270 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+    }
+
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 28% 45%, rgba(59, 130, 246, 0.2) 0%, transparent 52%),
+        radial-gradient(circle at 72% 68%, rgba(16, 185, 129, 0.16) 0%, transparent 54%),
+        #0a0f1e;
+      box-shadow: inset 0 0 180px rgba(4, 7, 15, 0.8);
+    }
+
+    #s4-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 800px;
+    }
+
+    .s4-title-clip {
+      position: absolute;
+      left: 90px;
+      top: 210px;
+      width: 900px;
+      z-index: 20;
+    }
+
+    .s4-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 42px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      text-align: center;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
+    }
+
+    .s4-title .blue {
+      color: #60a5fa;
+    }
+
+    .s4-title .green {
+      color: #34d399;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-04" data-width="1080" data-height="1920">
+    <div class="stage-bg" data-layout-ignore></div>
+
+    <div id="s4-cam">
+      <svg style="position:absolute;inset:0;width:1080px;height:1920px;" viewBox="0 0 1080 1920" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="s4-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.6" />
+          </filter>
+          <filter id="s4-glow-blue" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="s4-glow-green" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="9" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Symmetric Perspective Floor Grid -->
+        <g opacity="0.22" stroke="#334155" stroke-width="2">
+          <line x1="90" y1="1300" x2="990" y2="1300" />
+          <line x1="170" y1="1060" x2="910" y2="1060" />
+          <line x1="250" y1="820" x2="830" y2="820" />
+          <line x1="540" y1="380" x2="540" y2="1340" />
+          <line x1="540" y1="380" x2="140" y2="1340" />
+          <line x1="540" y1="380" x2="940" y2="1340" />
+        </g>
+
+        <!-- Conduits: Server <-> PaymentOrder DB & Server <-> Razorpay -->
+        <line x1="405" y1="540" x2="446" y2="540" stroke="#3B82F6" stroke-width="8" stroke-opacity="0.45" />
+        <polygon points="438,529 458,540 438,551" fill="#60A5FA" />
+
+        <!-- Downward Call Arrow (Server bottom y=820 -> Razorpay top y=988) -->
+        <path d="M210 820 L210 974" stroke="#8B5CF6" stroke-width="8" stroke-opacity="0.35" />
+        <path id="s4-api-beam" d="M210 820 L210 974" stroke="#A78BFA" stroke-width="8" stroke-dasharray="60 160" stroke-linecap="round" opacity="0" filter="url(#s4-glow-blue)" />
+        <polygon points="198,966 210,986 222,966" fill="#A78BFA" />
+
+        <!-- Upward Reconciliation Return Arrow (Razorpay y=988 -> Server y=820) -->
+        <path d="M295 986 L295 832" stroke="#10B981" stroke-width="8" stroke-opacity="0.28" />
+        <path id="s4-rec-beam" d="M295 986 L295 832" stroke="#34D399" stroke-width="8" stroke-dasharray="60 160" stroke-linecap="round" opacity="0" filter="url(#s4-glow-green)" />
+        <polygon points="283,840 295,820 307,840" fill="#34D399" />
+
+        <!-- Left: Backend Server Character with Idempotency Key (x=90..405, y=420..820) -->
+        <g id="s4-srv" filter="url(#s4-shadow)">
+          <rect id="s4-srv-body" x="90" y="420" width="315" height="400" rx="28" fill="#17233B" stroke="#3B82F6" stroke-width="4.5" />
+          <rect id="s4-visor" x="122" y="450" width="251" height="90" rx="16" fill="#091020" stroke="#60A5FA" stroke-width="3" />
+          <g id="s4-eyes-ok">
+            <rect x="172" y="478" width="24" height="34" rx="8" fill="#38BDF8" />
+            <rect x="298" y="478" width="24" height="34" rx="8" fill="#38BDF8" />
+          </g>
+          <g id="s4-eyes-crash" opacity="0">
+            <path d="M170 480 L198 508 M198 480 L170 508" stroke="#EF4444" stroke-width="6" stroke-linecap="round" />
+            <path d="M296 480 L324 508 M324 480 L296 508" stroke="#EF4444" stroke-width="6" stroke-linecap="round" />
+          </g>
+          <text x="247" y="588" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="30" font-weight="900">BACKEND</text>
+
+          <!-- Idempotency Key Pill -->
+          <rect x="115" y="616" width="265" height="62" rx="14" fill="#1E1B4B" stroke="#8B5CF6" stroke-width="3" />
+          <text x="247" y="656" text-anchor="middle" fill="#DDD6FE" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800" data-layout-ignore>key: k_84f9a</text>
+
+          <!-- Status Pill -->
+          <rect id="s4-mode-bg" x="115" y="704" width="265" height="66" rx="14" fill="#0F172A" stroke="#334155" stroke-width="2.5" />
+          <text id="s4-mode-txt" x="247" y="746" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="23" font-weight="800" data-layout-ignore>RECORD STATE</text>
+        </g>
+
+        <!-- Right: PaymentOrder State Machine Card (x=455..990, y=386..918) -->
+        <g id="s4-po-card" filter="url(#s4-shadow)">
+          <rect x="455" y="386" width="535" height="532" rx="28" fill="#131C31" stroke="#60A5FA" stroke-width="4.5" />
+          <rect x="455" y="386" width="535" height="66" rx="28" fill="#1B2847" />
+          <rect x="455" y="424" width="535" height="28" fill="#1B2847" />
+          <text x="488" y="430" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="26" font-weight="800" data-layout-ignore>DB: PaymentOrder</text>
+
+          <!-- Step 1: pending_order_<key> -->
+          <g id="s4-st-1" opacity="0.35">
+            <rect id="s4-st1-bg" x="482" y="472" width="480" height="94" rx="16" fill="#0F172A" stroke="#3B82F6" stroke-width="3" />
+            <text x="510" y="506" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" data-layout-ignore>1. INITIALIZED</text>
+            <text x="510" y="544" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="29" font-weight="800">pending_order_&lt;key&gt;</text>
+          </g>
+
+          <!-- Step 2: creating_order_<key> -->
+          <g id="s4-st-2" opacity="0.35">
+            <rect id="s4-st2-bg" x="482" y="582" width="480" height="94" rx="16" fill="#0F172A" stroke="#8B5CF6" stroke-width="3" />
+            <text x="510" y="616" fill="#C4B5FD" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" data-layout-ignore>2. LOCK ACQUIRED</text>
+            <text x="510" y="654" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="29" font-weight="800">creating_order_&lt;key&gt;</text>
+          </g>
+
+          <!-- Step 3: calling_order_<key> (PERSISTED BEFORE API CALL!) -->
+          <g id="s4-st-3" opacity="0.35">
+            <rect id="s4-st3-bg" x="482" y="692" width="480" height="98" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="3" />
+            <text x="510" y="726" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" data-layout-ignore>3. PRE-CALL CHECKPOINT</text>
+            <text x="510" y="766" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="29" font-weight="800">calling_order_&lt;key&gt;</text>
+          </g>
+
+          <!-- Step 4: Real Razorpay Order ID -->
+          <g id="s4-st-4" opacity="0.35">
+            <rect id="s4-st4-bg" x="482" y="806" width="480" height="94" rx="16" fill="#0F172A" stroke="#10B981" stroke-width="3" />
+            <text x="510" y="840" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="19" font-weight="800" data-layout-ignore>4. RECONCILED &amp; SAVED</text>
+            <text id="s4-st4-val" x="510" y="878" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800">order_Rzp9xK2m</text>
+          </g>
+        </g>
+
+        <!-- Bottom Centered: Razorpay Gateway + Recovery (x=90..990, width=900, y=986..1292) -->
+        <g id="s4-rzp" filter="url(#s4-shadow)">
+          <rect x="90" y="986" width="900" height="306" rx="28" fill="#151C36" stroke="#8B5CF6" stroke-width="4.5" />
+          <text x="132" y="1042" fill="#C4B5FD" font-family="JetBrains Mono, monospace" font-size="23" font-weight="800" data-layout-ignore>RAZORPAY GATEWAY + RECOVERY</text>
+          <text id="s4-rzp-main" x="132" y="1098" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="36" font-weight="900">Awaiting Request...</text>
+
+          <!-- Crash / No Blind Retry Shield Banner inside Razorpay Zone -->
+          <g id="s4-shield-pill" opacity="0">
+            <rect x="132" y="1138" width="390" height="114" rx="18" fill="#3B151B" stroke="#EF4444" stroke-width="3.5" />
+            <text x="327" y="1184" text-anchor="middle" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="23" font-weight="800" data-layout-ignore>UNCERTAIN CRASH!</text>
+            <text x="327" y="1226" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="28" font-weight="900">NO BLIND RETRY</text>
+          </g>
+
+          <!-- Reconciliation Action Pill -->
+          <g id="s4-rec-pill" opacity="0" filter="url(#s4-glow-green)">
+            <rect x="558" y="1138" width="390" height="114" rx="18" fill="#064E3B" stroke="#10B981" stroke-width="3.5" />
+            <text x="753" y="1184" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono, monospace" font-size="23" font-weight="800" data-layout-ignore>RECONCILE BY KEY</text>
+            <text x="753" y="1226" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="25" font-weight="800" data-layout-ignore>FOUND: order_Rzp9xK2m</text>
+          </g>
+        </g>
+
+        <!-- Moving Call Packet (Server -> Razorpay) -->
+        <g id="s4-call-pkt" opacity="0" filter="url(#s4-glow-blue)">
+          <rect x="115" y="836" width="190" height="50" rx="16" fill="#7C3AED" stroke="#DDD6FE" stroke-width="3" />
+          <text x="210" y="869" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" data-layout-ignore>CALL RAZORPAY</text>
+        </g>
+
+        <!-- Moving Reconcile Packet (Razorpay -> Server) -->
+        <g id="s4-rec-pkt" opacity="0" filter="url(#s4-glow-green)">
+          <rect x="190" y="920" width="210" height="50" rx="16" fill="#059669" stroke="#A7F3D0" stroke-width="3" />
+          <text x="295" y="953" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="20" font-weight="800" data-layout-ignore>FETCH EXISTING</text>
+        </g>
+      </svg>
+
+      <!-- Centered Scene 4 Title -->
+      <div id="s4-title-clip" class="clip s4-title-clip" data-start="0.05" data-duration="14.3" data-track-index="1">
+        <div id="s4-title-inner" class="s4-title">
+          <span class="blue">TRACK STATE.</span> RECOVER SAFELY.<br />
+          <span class="green">AVOID DUPLICATE CREATION.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Entry
+    tl.fromTo("#s4-cam", { scale: 0.95, opacity: 0.6 }, { scale: 1.0, opacity: 1, duration: 0.35, ease: "power4.out" }, 0);
+    tl.fromTo("#s4-title-inner", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s4-po-card", { x: 40, opacity: 0.5 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 0.15);
+
+    // 2.2s: "Update PaymentOrder before calling Razorpay:"
+    tl.fromTo("#s4-po-card", { scale: 1, transformOrigin: "center" }, { scale: 1.025, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 2.25);
+
+    // 4.95s local ("pending"): Step 1 pending_order_<key>
+    tl.to("#s4-st-1", { opacity: 1, duration: 0.22 }, 4.9);
+    tl.to("#s4-st1-bg", { fill: "#172554", stroke: "#60A5FA", strokeWidth: 4, duration: 0.22 }, 4.9);
+
+    // 5.44s local ("creating"): Step 2 creating_order_<key>
+    tl.to("#s4-st-2", { opacity: 1, duration: 0.22 }, 5.42);
+    tl.to("#s4-st2-bg", { fill: "#2E1065", stroke: "#A78BFA", strokeWidth: 4, duration: 0.22 }, 5.42);
+
+    // 6.40s local ("then calling with your key"): Step 3 calling_order_<key> BEFORE external call!
+    tl.to("#s4-st-3", { opacity: 1, duration: 0.25 }, 6.35);
+    tl.to("#s4-st3-bg", { fill: "#451A03", stroke: "#F59E0B", strokeWidth: 4.5, duration: 0.25 }, 6.35);
+    tl.to("#s4-mode-txt", { textContent: "PRE-CALL SAVED", fill: "#FDE68A", duration: 0.15 }, 6.4);
+
+    // 6.95s: Fire API packet down to Razorpay
+    tl.fromTo("#s4-api-beam", { opacity: 0, strokeDashoffset: 60 }, { opacity: 1, strokeDashoffset: -160, duration: 0.9, ease: "power2.inOut" }, 6.9);
+    tl.fromTo("#s4-call-pkt", { y: -10, opacity: 0 }, { y: 90, opacity: 1, duration: 0.65, ease: "power2.inOut" }, 6.95);
+    tl.to("#s4-call-pkt", { opacity: 0, duration: 0.2 }, 7.65);
+
+    // 8.08s local ("If it crashes uncertain"): Crash hits while in calling_order_<key>!
+    tl.fromTo("#s4-srv", { x: 0 }, { x: -10, duration: 0.05, yoyo: true, repeat: 5 }, 8.08);
+    tl.to("#s4-srv-body", { stroke: "#EF4444", fill: "#281118", duration: 0.18 }, 8.08);
+    tl.to("#s4-visor", { stroke: "#EF4444", fill: "#1A090D", duration: 0.18 }, 8.08);
+    tl.to("#s4-eyes-ok", { opacity: 0, duration: 0.08 }, 8.08);
+    tl.to("#s4-eyes-crash", { opacity: 1, duration: 0.1 }, 8.12);
+    tl.to("#s4-mode-txt", { textContent: "UNCERTAIN!", fill: "#FCA5A5", duration: 0.15 }, 8.15);
+    tl.to("#s4-rzp-main", { textContent: "Crash! Outcome Unknown", fill: "#FDE68A", duration: 0.2 }, 8.2);
+    tl.fromTo("#s4-shield-pill", { scale: 0.82, opacity: 0, transformOrigin: "center" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 8.45);
+
+    // 9.69s local ("reconcile first—never blindly retry"): Server recovers into Reconciliation Mode!
+    tl.to("#s4-srv-body", { stroke: "#10B981", fill: "#0D2422", duration: 0.25 }, 9.7);
+    tl.to("#s4-visor", { stroke: "#10B981", fill: "#061816", duration: 0.25 }, 9.7);
+    tl.to("#s4-eyes-crash", { opacity: 0, duration: 0.08 }, 9.7);
+    tl.to("#s4-eyes-ok", { opacity: 1, duration: 0.12 }, 9.75);
+    tl.to("#s4-mode-txt", { textContent: "RECONCILING...", fill: "#34D399", duration: 0.15 }, 9.75);
+
+    // Reconcile packet returns existing order from Razorpay
+    tl.fromTo("#s4-rec-beam", { opacity: 0, strokeDashoffset: 60 }, { opacity: 1, strokeDashoffset: -160, duration: 1.4, ease: "power2.inOut" }, 10.1);
+    tl.fromTo("#s4-rec-pill", { scale: 0.85, opacity: 0, transformOrigin: "center" }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.5)" }, 10.15);
+    tl.fromTo("#s4-rec-pkt", { y: 20, opacity: 0 }, { y: -90, opacity: 1, duration: 0.9, ease: "power2.out" }, 10.45);
+    tl.to("#s4-rec-pkt", { opacity: 0, duration: 0.25 }, 11.45);
+    tl.to("#s4-rzp-main", { textContent: "Existing Order Returned!", fill: "#34D399", duration: 0.2 }, 10.8);
+
+    // 12.70s local ("then save the real order ID"): Step 4 lights up emerald!
+    tl.to("#s4-st-4", { opacity: 1, scale: 1.025, transformOrigin: "center", duration: 0.35, ease: "back.out(1.5)" }, 12.65);
+    tl.to("#s4-st-4", { scale: 1, duration: 0.2 }, 13.05);
+    tl.to("#s4-st4-bg", { fill: "#064E3B", stroke: "#34D399", strokeWidth: 4.5, duration: 0.3 }, 12.65);
+    tl.to("#s4-mode-txt", { textContent: "SAFE & SYNCED", fill: "#34D399", duration: 0.15 }, 12.75);
+
+    // Subtle camera pullback into Scene 5
+    tl.to("#s4-cam", { scale: 0.95, opacity: 0.4, duration: 0.3, ease: "power3.in" }, 14.1);
+
+    window.__timelines["scene-04"] = tl;
+  </script>
+</template>

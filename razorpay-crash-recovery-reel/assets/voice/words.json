@@ -1,0 +1,543 @@
+{
+  "provider": "elevenlabs",
+  "voiceId": "SAz9YHcvj6GT2YYXdXww",
+  "modelId": "eleven_multilingual_v2",
+  "duration_s": 40.728,
+  "word_count": 89,
+  "words": [
+    {
+      "id": "w0",
+      "text": "A",
+      "start": 0,
+      "end": 0.104
+    },
+    {
+      "id": "w1",
+      "text": "customer",
+      "start": 0.186,
+      "end": 0.557
+    },
+    {
+      "id": "w2",
+      "text": "clicks",
+      "start": 0.604,
+      "end": 0.929
+    },
+    {
+      "id": "w3",
+      "text": "Pay",
+      "start": 1.138,
+      "end": 1.382
+    },
+    {
+      "id": "w4",
+      "text": "500.",
+      "start": 1.451,
+      "end": 2.206
+    },
+    {
+      "id": "w5",
+      "text": "Your",
+      "start": 2.322,
+      "end": 2.496
+    },
+    {
+      "id": "w6",
+      "text": "backend",
+      "start": 2.543,
+      "end": 2.984
+    },
+    {
+      "id": "w7",
+      "text": "calls",
+      "start": 3.065,
+      "end": 3.332
+    },
+    {
+      "id": "w8",
+      "text": "Razorpay—and",
+      "start": 3.402,
+      "end": 4.365
+    },
+    {
+      "id": "w9",
+      "text": "suddenly,",
+      "start": 4.447,
+      "end": 4.888
+    },
+    {
+      "id": "w10",
+      "text": "the",
+      "start": 4.923,
+      "end": 4.992
+    },
+    {
+      "id": "w11",
+      "text": "server",
+      "start": 5.05,
+      "end": 5.352
+    },
+    {
+      "id": "w12",
+      "text": "crashes.",
+      "start": 5.422,
+      "end": 6.13
+    },
+    {
+      "id": "w13",
+      "text": "Your",
+      "start": 6.455,
+      "end": 6.618
+    },
+    {
+      "id": "w14",
+      "text": "backend",
+      "start": 6.676,
+      "end": 7.105
+    },
+    {
+      "id": "w15",
+      "text": "is",
+      "start": 7.163,
+      "end": 7.256
+    },
+    {
+      "id": "w16",
+      "text": "down.",
+      "start": 7.338,
+      "end": 7.848
+    },
+    {
+      "id": "w17",
+      "text": "Did",
+      "start": 8.127,
+      "end": 8.278
+    },
+    {
+      "id": "w18",
+      "text": "Razorpay",
+      "start": 8.348,
+      "end": 8.87
+    },
+    {
+      "id": "w19",
+      "text": "create",
+      "start": 8.928,
+      "end": 9.207
+    },
+    {
+      "id": "w20",
+      "text": "the",
+      "start": 9.23,
+      "end": 9.3
+    },
+    {
+      "id": "w21",
+      "text": "order?",
+      "start": 9.358,
+      "end": 9.787
+    },
+    {
+      "id": "w22",
+      "text": "Did",
+      "start": 9.961,
+      "end": 10.101
+    },
+    {
+      "id": "w23",
+      "text": "your",
+      "start": 10.136,
+      "end": 10.24
+    },
+    {
+      "id": "w24",
+      "text": "database",
+      "start": 10.286,
+      "end": 10.704
+    },
+    {
+      "id": "w25",
+      "text": "save",
+      "start": 10.728,
+      "end": 10.96
+    },
+    {
+      "id": "w26",
+      "text": "it?",
+      "start": 10.995,
+      "end": 11.204
+    },
+    {
+      "id": "w27",
+      "text": "When",
+      "start": 11.447,
+      "end": 11.633
+    },
+    {
+      "id": "w28",
+      "text": "it",
+      "start": 11.668,
+      "end": 11.738
+    },
+    {
+      "id": "w29",
+      "text": "restarts",
+      "start": 11.807,
+      "end": 12.481
+    },
+    {
+      "id": "w30",
+      "text": "and",
+      "start": 12.527,
+      "end": 12.632
+    },
+    {
+      "id": "w31",
+      "text": "blindly",
+      "start": 12.701,
+      "end": 13.119
+    },
+    {
+      "id": "w32",
+      "text": "retries,",
+      "start": 13.189,
+      "end": 13.92
+    },
+    {
+      "id": "w33",
+      "text": "Razorpay",
+      "start": 14.245,
+      "end": 14.733
+    },
+    {
+      "id": "w34",
+      "text": "spins",
+      "start": 14.803,
+      "end": 15.151
+    },
+    {
+      "id": "w35",
+      "text": "up",
+      "start": 15.221,
+      "end": 15.337
+    },
+    {
+      "id": "w36",
+      "text": "a",
+      "start": 15.418,
+      "end": 15.464
+    },
+    {
+      "id": "w37",
+      "text": "second",
+      "start": 15.58,
+      "end": 15.917
+    },
+    {
+      "id": "w38",
+      "text": "order—duplicate",
+      "start": 15.963,
+      "end": 17.055
+    },
+    {
+      "id": "w39",
+      "text": "orders",
+      "start": 17.089,
+      "end": 17.391
+    },
+    {
+      "id": "w40",
+      "text": "from",
+      "start": 17.426,
+      "end": 17.577
+    },
+    {
+      "id": "w41",
+      "text": "one",
+      "start": 17.67,
+      "end": 17.867
+    },
+    {
+      "id": "w42",
+      "text": "attempt.",
+      "start": 17.89,
+      "end": 18.401
+    },
+    {
+      "id": "w43",
+      "text": "Use",
+      "start": 18.784,
+      "end": 19.005
+    },
+    {
+      "id": "w44",
+      "text": "idempotency",
+      "start": 19.028,
+      "end": 19.678
+    },
+    {
+      "id": "w45",
+      "text": "and",
+      "start": 19.736,
+      "end": 19.818
+    },
+    {
+      "id": "w46",
+      "text": "recovery.",
+      "start": 19.876,
+      "end": 20.514
+    },
+    {
+      "id": "w47",
+      "text": "Update",
+      "start": 20.839,
+      "end": 21.211
+    },
+    {
+      "id": "w48",
+      "text": "PaymentOrder",
+      "start": 21.246,
+      "end": 21.803
+    },
+    {
+      "id": "w49",
+      "text": "before",
+      "start": 21.873,
+      "end": 22.163
+    },
+    {
+      "id": "w50",
+      "text": "calling",
+      "start": 22.209,
+      "end": 22.5
+    },
+    {
+      "id": "w51",
+      "text": "Razorpay:",
+      "start": 22.558,
+      "end": 23.266
+    },
+    {
+      "id": "w52",
+      "text": "pending,",
+      "start": 23.545,
+      "end": 24.009
+    },
+    {
+      "id": "w53",
+      "text": "creating,",
+      "start": 24.044,
+      "end": 24.682
+    },
+    {
+      "id": "w54",
+      "text": "then",
+      "start": 24.74,
+      "end": 24.915
+    },
+    {
+      "id": "w55",
+      "text": "calling",
+      "start": 24.996,
+      "end": 25.321
+    },
+    {
+      "id": "w56",
+      "text": "with",
+      "start": 25.356,
+      "end": 25.46
+    },
+    {
+      "id": "w57",
+      "text": "your",
+      "start": 25.495,
+      "end": 25.6
+    },
+    {
+      "id": "w58",
+      "text": "key.",
+      "start": 25.646,
+      "end": 26.076
+    },
+    {
+      "id": "w59",
+      "text": "If",
+      "start": 26.679,
+      "end": 26.819
+    },
+    {
+      "id": "w60",
+      "text": "it",
+      "start": 26.877,
+      "end": 26.935
+    },
+    {
+      "id": "w61",
+      "text": "crashes",
+      "start": 26.981,
+      "end": 27.376
+    },
+    {
+      "id": "w62",
+      "text": "uncertain,",
+      "start": 27.445,
+      "end": 28.084
+    },
+    {
+      "id": "w63",
+      "text": "reconcile",
+      "start": 28.293,
+      "end": 28.874
+    },
+    {
+      "id": "w64",
+      "text": "first—never",
+      "start": 28.943,
+      "end": 29.884
+    },
+    {
+      "id": "w65",
+      "text": "blindly",
+      "start": 29.942,
+      "end": 30.313
+    },
+    {
+      "id": "w66",
+      "text": "retry—then",
+      "start": 30.382,
+      "end": 31.23
+    },
+    {
+      "id": "w67",
+      "text": "save",
+      "start": 31.3,
+      "end": 31.532
+    },
+    {
+      "id": "w68",
+      "text": "the",
+      "start": 31.567,
+      "end": 31.636
+    },
+    {
+      "id": "w69",
+      "text": "real",
+      "start": 31.706,
+      "end": 31.915
+    },
+    {
+      "id": "w70",
+      "text": "order",
+      "start": 31.985,
+      "end": 32.228
+    },
+    {
+      "id": "w71",
+      "text": "ID.",
+      "start": 32.298,
+      "end": 32.739
+    },
+    {
+      "id": "w72",
+      "text": "Customer,",
+      "start": 33.18,
+      "end": 33.691
+    },
+    {
+      "id": "w73",
+      "text": "Backend,",
+      "start": 33.738,
+      "end": 34.272
+    },
+    {
+      "id": "w74",
+      "text": "Razorpay,",
+      "start": 34.33,
+      "end": 34.852
+    },
+    {
+      "id": "w75",
+      "text": "and",
+      "start": 34.876,
+      "end": 34.957
+    },
+    {
+      "id": "w76",
+      "text": "Database",
+      "start": 34.992,
+      "end": 35.468
+    },
+    {
+      "id": "w77",
+      "text": "stay",
+      "start": 35.491,
+      "end": 35.723
+    },
+    {
+      "id": "w78",
+      "text": "synced.",
+      "start": 35.816,
+      "end": 36.292
+    },
+    {
+      "id": "w79",
+      "text": "Reliable",
+      "start": 36.733,
+      "end": 37.198
+    },
+    {
+      "id": "w80",
+      "text": "payment",
+      "start": 37.232,
+      "end": 37.499
+    },
+    {
+      "id": "w81",
+      "text": "systems",
+      "start": 37.523,
+      "end": 37.836
+    },
+    {
+      "id": "w82",
+      "text": "are",
+      "start": 37.871,
+      "end": 37.964
+    },
+    {
+      "id": "w83",
+      "text": "built",
+      "start": 37.999,
+      "end": 38.184
+    },
+    {
+      "id": "w84",
+      "text": "for",
+      "start": 38.231,
+      "end": 38.347
+    },
+    {
+      "id": "w85",
+      "text": "failures,",
+      "start": 38.417,
+      "end": 39.032
+    },
+    {
+      "id": "w86",
+      "text": "not",
+      "start": 39.276,
+      "end": 39.52
+    },
+    {
+      "id": "w87",
+      "text": "just",
+      "start": 39.589,
+      "end": 39.833
+    },
+    {
+      "id": "w88",
+      "text": "success.",
+      "start": 39.879,
+      "end": 40.727
+    }
+  ]
+}
